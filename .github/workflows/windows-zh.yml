@@ -17,10 +17,10 @@ jobs:
       - name: 2. 创建远程桌面管理员账户
         run: |
           $Username = "adminuser"
-          # 建议在仓库 Settings -> Secrets and variables -> Actions 中配置 RDP_PASSWORD，若无则使用下方默认密码
+          # 必须在仓库 Settings -> Secrets and variables -> Actions 中配置 RDP_PASSWORD
           $Password = "${{ secrets.RDP_PASSWORD }}"
           if ([string]::IsNullOrWhiteSpace($Password)) {
-              $Password = "Admin@Secure2026!" 
+              throw "RDP_PASSWORD secret is not set" 
           }
           
           $SecurePassword = ConvertTo-SecureString $Password -AsPlainText -Force
